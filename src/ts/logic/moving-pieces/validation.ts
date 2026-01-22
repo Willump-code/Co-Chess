@@ -1,4 +1,4 @@
-import type { Coordinates, Pieces } from ".../types/types.ts";
+import type { Coordinates, Pieces } from "../../types/types.ts";
 import { optionsMoving } from "./options-moving";
 
 
