@@ -48,7 +48,7 @@
                   position: absolute;
                   inset: 0;
                   z-index: 10;
-                  background: url("../img/skeleton.png") no-repeat center / contain;
+                  background: url("/src/img/skeleton.png") no-repeat center / contain;
                   transform: translateY(20%);
                   height: 70%;
                   animation: blink 4s infinite;
