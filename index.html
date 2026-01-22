@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" src="./public/img/header-logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CoChess</title>
+  </head>
+  <body class="body">
+    <div id="index-root"></div>
+    <div class="wrap">
+      <header class="header">
+        <a href="index.html">
+          <div class="header__wrap">
+            <div class="header__logo">
+              <img src="./public/img/header-logo.svg" alt="img">
+            </div>  
+            <h1 class="header__name">
+              CoChess
+            </h1>        
+        </div>
+        </a> 
+      </header>
+      <main class="main">
+        <div class="container">
+          <ul class="main__list">
+            <li class="main__item main__item-local">
+              <div class="main__item-icon">
+                <img src="./public/img/local-game-icon.svg" alt="icon">
+              </div>
+              <h2 class="main__item-title">
+                Играть с другом на одном устройстве
+              </h2>
+              <div class="main__item-wrap">
+                <a href="./game.html" class="main__item-btn" id="local-play-btn">
+                  <img src="./public/img/play-icon.png" alt="play">
+                </a>
+                <button type="button" class="main__item-btn" id="local-settings-btn">
+                  <img src="./public/img/setting-icon.png" alt="play">
+                </button>
+              </div>
+
+            </li>
+            <!-- <li class="main__item main__item-bot">
+              <div class="main__item-icon">
+                <img src="./public/img/ai-icon.svg" alt="icon">
+              </div>
+              
+              <h2 class="main__item-title">
+                Играть c искусственным интеллектом
+              </h2>
+              <div class="main__item-wrap">
+                <a href="./index.html" class="main__item-btn" id="ai-play-btn">
+                  <img src="./public/img/play-icon.png" alt="play">
+                </a>
+                <button type="button" class="main__item-btn" id="ai-settings-btn">
+                  <img src="./public/img/setting-icon.png" alt="play">
+                </button>
+              </div>
+            </li> -->
+          </ul>
+
+        </div>
+      </main>
+    </div>
+    <div class="victory-pop-up-wrap">
+      <div class="victory-pop-up">
+        <h3 class="victory-pop-up-content"></h3>
+      </div>
+    </div>
+    <div class="local-pop-up__wrap">
+      <div class="local-pop-up">
+        <h3 class="local-pop-up__title">Параметры игры</h3>
+        <h4 class="local-pop-up__subtitle">
+          Время:
+        </h4>
+        <ul class="local-pop-up__time-list">
+          <li class="local-pop-up__time-item" data-local-time="60000">
+            <div class="local-pop-up__time-icon">
+              🚀
+            </div>
+            <p class="local-pop-up__time-text">
+              1 минута
+            </p> 
+          </li>
+          <li class="local-pop-up__time-item" data-local-time="180000">
+            <div class="local-pop-up__time-icon">
+              🐎
+            </div>
+            <p class="local-pop-up__time-text">
+              3 минуты
+            </p> 
+          </li>
+          <li class="local-pop-up__time-item" data-local-time="300000">
+            <div class="local-pop-up__time-icon">
+              🐕
+            </div>
+            <p class="local-pop-up__time-text">
+              5 минут
+            </p> 
+          </li>
+          <li class="local-pop-up__time-item" data-local-time="600000">
+            <div class="local-pop-up__time-icon">
+              🪲
+            </div>
+            <p class="local-pop-up__time-text">
+              10 минут
+            </p> 
+          </li>
+          <li class="local-pop-up__time-item" data-local-time="1800000">
+            <div class="local-pop-up__time-icon">
+              🐌
+            </div>
+            <p class="local-pop-up__time-text">
+              30 минут
+            </p> 
+          </li>
+        </ul>
+
+      </div>
+    </div>
+    <script type="module" src="/src/ts/main.ts"></script>
+  </body>
+</html>

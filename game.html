@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" src="./public/img/header-logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CoChess</title>
+  </head>
+  <body class="body">
+    <div id="game-root"></div>
+    <div class="wrap">
+      <header class="header">
+        <a href="index.html">
+          <div class="header__wrap">
+            <div class="header__logo">
+              <img src="./public/img/header-logo.svg" alt="img">
+            </div>  
+            <h1 class="header__name">
+              CoChess
+            </h1>        
+        </div>
+        </a> 
+      </header>
+      <main class="main game-main">
+        <div class="board__wrap">
+        </div>  
+        <div class="timer">
+          <div class="timer__block timer__block1">
+            <p class="timer__content" id="timer1">
+              
+            </p>
+          </div>
+          <div class="timer__block timer__block2">
+            <p class="timer__content" id="timer2">
+              
+            </p>
+          </div>
+        </div>
+        <div class="mobile-timer mobile-timer1">
+          <p class="mobile-timer__content" id="mobile-timer1">
+            
+          </p>
+        </div>
+        <div class="mobile-timer mobile-timer2">
+          <p class="mobile-timer__content" id="mobile-timer2">
+            
+          </p>
+        </div>
+      </main>
+    </div>
+    <div class="transform-pawns-pop-up__wrap">
+      <div class="transform-pawns-pop-up">
+        <h3 class="transform-pawns-pop-up__content">Выберите фигуру</h3>
+        <ul class="transform-pawns-pop-up__list transform-pawns-pop-up__list-white">
+          <li class="transform-pawns-pop-up__item" data-piece="white-queen">
+            <img src="./public/img/pieces/white-queen.png" alt="white-queen">
+          </li>
+          <li class="transform-pawns-pop-up__item" data-piece="white-rook">
+            <img src="./public/img/pieces/white-rook.png" alt="white-rook">
+          </li>
+          <li class="transform-pawns-pop-up__item" data-piece="white-bishop">
+            <img src="./public/img/pieces/white-bishop.png" alt="white-bishop">
+          </li>
+          <li class="transform-pawns-pop-up__item" data-piece="white-knight">
+            <img src="./public/img/pieces/white-knight.png" alt="white-knight">
+          </li>
+        </ul>
+        <ul class="transform-pawns-pop-up__list transform-pawns-pop-up__list-black">
+          <li class="transform-pawns-pop-up__item" data-piece="black-queen">
+            <img src="./public/img/pieces/black-queen.png" alt="black-queen">
+          </li>
+          <li class="transform-pawns-pop-up__item" data-piece="black-rook">
+            <img src="./public/img/pieces/black-rook.png" alt="black-rook">
+          </li>
+          <li class="transform-pawns-pop-up__item" data-piece="black-bishop">
+            <img src="./public/img/pieces/black-bishop.png" alt="black-bishop">
+          </li>
+          <li class="transform-pawns-pop-up__item" data-piece="black-knight">
+            <img src="./public/img/pieces/black-knight.png" alt="black-knight">
+          </li>
+        </ul>
+      </div>
+    </div>
+    <script type="module" src="/src/ts/main.ts"></script>
+  </body>
+</html>

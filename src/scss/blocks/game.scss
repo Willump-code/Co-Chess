@@ -1,0 +1,155 @@
+.game-main{
+      position: relative;
+}
+
+.board{
+      &__wrap{
+            @include flex-center;
+      }
+      &__content{
+            height: clamp(1px, 80vh, 50vw);
+            width: clamp(1px, 80vh, 50vw);
+      }
+      &__line{
+            @include flex-center;
+      }
+      &__cell{
+            position: relative;
+
+
+            @include flex-center;
+            flex: 1;
+            aspect-ratio: 1 / 1;
+            border: 1px solid rgb(0, 0, 0);
+
+            &[data-pieces]{
+                  cursor: pointer;
+            }
+            & img{
+                  padding: 12%;
+                  height: -webkit-fill-available;
+            }
+            &.illuminationStep{
+                  cursor: pointer;
+            }
+            &.illuminationEat{
+                  cursor: pointer;
+            }
+            &.illuminationStep::after{
+                  content: '';
+                  display: block;
+                  width: 10%;
+                  height: 10%;
+                  border-radius: 100%;
+                  background-color: rgb(0, 0, 0);
+            }
+            &.illuminationEat::after{
+                  content: "";
+                  position: absolute;
+                  inset: 0;
+                  z-index: 10;
+                  background: url("../img/skeleton.png") no-repeat center / contain;
+                  transform: translateY(20%);
+                  height: 70%;
+                  animation: blink 4s infinite;
+            }
+
+            @keyframes blink {
+                  100% {
+                  opacity: 1;
+                  }
+                  50% {
+                  opacity: 0;
+                  }
+            }
+      }
+      &__whiteCell{
+            background-color: var(--white-cell);
+      }
+      &__blackCell{
+            background-color: var(--black-cell)
+      }
+}
+
+.timer{
+      position: absolute;
+      top: 50%;
+      right: -220px;
+      transform: translateY(-50%);
+      width: 200px;
+      height: 100%;
+      border: 2px solid var(--border-color);
+      background-color: var(--back-color);
+
+
+      &__block{
+            height: 50%;
+            @include flex-center;
+            border-bottom: 2px solid var(--border-color); 
+      }
+      &__content{
+            font-size: 3.5rem;
+      }
+}
+.mobile-timer{
+      display: none;
+      font-size: 1rem;
+      border: 2px solid var(--text-color);
+      z-index: -1;
+
+
+      &1{
+            position: absolute;
+            top: -50px;
+            right: 50%;
+            transform: translateX(50%);
+            padding-bottom: 50px;
+      }
+      &2{
+            position: absolute;
+            bottom: -50px;
+            right: 50%;
+            transform: translateX(50%);
+            padding-top: 50px;
+      }
+      &__content{
+            font-size: clamp(1.8rem, 5.5vw, 4rem);
+      }
+}
+.timer-active{
+      background-color: var(--border-color);
+      color: var(--back-color);
+}
+
+
+
+@media(max-width: 920px){
+      .timer{
+            display: none;;
+      }  
+      .mobile-timer1{
+            display: block;
+      }
+      .mobile-timer2{
+            display: block;
+      }
+      
+}
+@media(max-width: 650px){
+      .board__content{
+            width: 70vw;
+            height: 70vw;
+      }
+}
+@media(max-width: 500px){
+      .board__content{
+            width: 90vw;
+            height: 90vw;
+      }
+      .mobile-timer1{
+            top: -40px;
+      }
+      .mobile-timer2{
+            bottom: -44px;
+      }
+}

@@ -1,0 +1,28 @@
+.header{
+      @include flex-center;
+
+
+      &__wrap{
+            @include flex-between;     
+            align-items: end;
+            gap: 15px;
+            width: clamp(14rem, 45vw, 18rem);
+            border: 3px solid var(--border-color);
+            border-top: none;
+            padding: 5% 8%;
+            border-bottom-right-radius: 2rem;
+            border-bottom-left-radius: 2rem;
+      }
+      &__logo{
+            display: flex;
+            width: clamp(2.4rem, 9vw, 3.4rem);
+            height: auto;
+      }
+      &__name{
+            font-size: clamp(2.2rem, 7vw, 2.7rem);
+            line-height: 0.85;
+            color: var(--text-color);
+      }
+
+
+}
