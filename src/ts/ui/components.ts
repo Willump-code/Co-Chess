@@ -43,7 +43,10 @@ export function createBoard(boardMatrix: ChessBoard) {
                         numb.append(`${y}`);
                         numb.style.right = '0';
                         numb.style.top = '0';
+                        numb.style.userSelect = 'none';
+                        numb.draggable = false;
                         cell.append(numb)
+                        
                   }
 
                   // letters
@@ -52,6 +55,8 @@ export function createBoard(boardMatrix: ChessBoard) {
                         numb.style.position = 'absolute';
                         numb.style.fontSize = 'clamp(8px, 2.5vw, 16px)'
                         numb.style.color = '#00000094'
+                        numb.style.userSelect = 'none';
+                        numb.draggable = false;
                         let val;
                         switch (x) {
                               case 1:
