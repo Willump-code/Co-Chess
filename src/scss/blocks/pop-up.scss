@@ -58,6 +58,16 @@
             height: 100%;
             background-color: rgba(0, 0, 0, 0.9);
             z-index: 11;
+
+
+            &-revert{
+                  transform: rotateX(180deg);
+
+
+                  & h3{
+                        transform: rotateY(180deg);
+                  }
+            }
       }
       &__content{
             font-size: clamp(1px, 10vw, 3.5rem);

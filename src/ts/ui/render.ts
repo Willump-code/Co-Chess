@@ -1,5 +1,5 @@
 import type { Coordinates, ChessBoard, Pieces } from '../types/types';
-import { currentPlayer, timerState1, timerState2 } from '../data/state';
+import { currentPlayer, isTouchScreen, timerState1, timerState2 } from '../data/state';
 import { createBoard } from './components'
 import {boardWrap, desctopWrapTimer1, desctopWrapTimer2, desktopTimer1, desktopTimer2, mobileTimer1, mobileTimer2, mobileWrapTimer1, mobileWrapTimer2, popUpSettingLocalGame, timeItemsSettingLocalGame, transformPawnsBlackList, transformPawnsTitle, transformPawnsWhiteList, transformPawnsWrap, victoryContent, victoryPopUp} from './elements'
 import { conversionToMinute } from '../logic/timer';
@@ -33,6 +33,9 @@ export async function renderWhitePieceTransform(): Promise<Pieces> {
 }
 export async function renderBlackPieceTransform(): Promise<Pieces> {
       if (transformPawnsWrap && transformPawnsTitle) {
+            if (isTouchScreen) {
+                  transformPawnsWrap.classList.add('transform-pawns-pop-up__wrap-revert')
+            }
             transformPawnsWrap.style.display = 'block';
             transformPawnsTitle.classList.remove('transform-pawns-pop-up__content-white');
             transformPawnsTitle.classList.add('transform-pawns-pop-up__content-black');
@@ -46,6 +49,7 @@ export async function renderBlackPieceTransform(): Promise<Pieces> {
             transformPawnsTitle.classList.remove('transform-pawns-pop-up__content-black')
             transformPawnsWhiteList.style.display = 'none';
             transformPawnsBlackList.style.display = 'none';
+            transformPawnsWrap.classList.remove('transform-pawns-pop-up__wrap-revert')
       }
       return transformPiece
 }
@@ -67,7 +71,9 @@ export function illuminationEat(coordinates: Coordinates[]){
       for (const i of coordinates) {
             if (document.querySelector(`[data-x='${i.x}'][data-y='${i.y}']`)) {
                   document.querySelector(`[data-x='${i.x}'][data-y='${i.y}']`)?.classList.add('illuminationEat')
-            }     
+            }if (isTouchScreen && currentPlayer.val === 'black') {
+                  document.querySelector(`[data-x='${i.x}'][data-y='${i.y}']`)?.classList.add('illuminationRevertEat')
+            }
       }
 }
 export function deleteIllumination(){
