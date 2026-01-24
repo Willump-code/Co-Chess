@@ -2,7 +2,7 @@
 import '../scss/style.scss';
 
 // scripts
-import { configEventsClickInGame, configEventsSettingGame, configEventsEndGame, configEventsStartGame} from './ui/events';
+import { configEventsClickInGame, configEventsSettingGame, configEventsEndGame, configEventsStartGame, configEventsLoadPages} from './ui/events';
 import { startTimerState, timerState1, timerState2 } from './data/state';
 import { getStartTimer, saveStartTimer, saveTimer1, saveTimer2 } from './data/storage';
 
@@ -24,3 +24,4 @@ if (!startTimerState.val) {
             timerState2.val = startTimerState.val;
       }
 }
+configEventsLoadPages()

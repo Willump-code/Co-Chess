@@ -6,7 +6,7 @@ import { checkActivePlayer } from "../logic/status-player";
 import { validationPieces } from "../logic/moving-pieces/validation";
 import { isOne_eight } from "../utilits/utilits";
 import { boardWrap, buttonSettingLocalGame, gameRoot, homeRoot, popUpSettingLocalGame, timeListSettingLocalGame, transformPawnsBlackList, transformPawnsWhiteList} from "./elements";
-import { deleteIllumination, illuminationEat, illuminationLocalGameTimeItem, illuminationStep, illuminationTimer, removeLocalGamePopUp, renderBlackPieceTransform, renderBoard, renderLocalGamePopUp, renderTimer, renderVictoryPopUp, renderWhitePieceTransform} from "./render";
+import { deleteIllumination, illuminationEat, illuminationLocalGameTimeItem, illuminationStep, illuminationTimer, removeLoader, removeLocalGamePopUp, renderBlackPieceTransform, renderBoard, renderLocalGamePopUp, renderTimer, renderVictoryPopUp, renderWhitePieceTransform} from "./render";
 import { changeTimer } from "../logic/timer";
 import { logicEndGame } from "../logic/end-game";
 import { hasCheckMate, hasStaleMate } from "../logic/moving-pieces/king-interaction";
@@ -17,6 +17,13 @@ import { updateBanCastling } from "../logic/moving-pieces/confines-for-moving";
 
 // ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
+// pages
+export function configEventsLoadPages(){
+      
+      window.addEventListener('load', ()=>{
+            removeLoader()
+      })
+}
 
 // meta game
 export function configEventsStartGame(){
@@ -224,7 +231,7 @@ export function configEventsSettingGame() {
                   }
             }
       })
-      timeListSettingLocalGame.addEventListener('click', (e)=>{
+      timeListSettingLocalGame?.addEventListener('click', (e)=>{
             const element = e.target;
             if (element instanceof HTMLElement) {
                   const item = element.closest('.local-pop-up__time-item');                    

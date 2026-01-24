@@ -19,6 +19,9 @@ export const desctopWrapTimer2 = document.querySelector('.timer__block2');
 export const mobileWrapTimer1 = document.querySelector('.mobile-timer1');
 export const mobileWrapTimer2 = document.querySelector('.mobile-timer2');
 
+// loader
+export const loader = document.querySelector('.loader');
+
 // victory
 export const victoryPopUp = document.querySelector('.victory-pop-up-wrap') as HTMLElement;
 export const victoryContent = document.querySelector('.victory-pop-up-content')
@@ -28,8 +31,6 @@ export const buttonSettingLocalGame = document.querySelector('#local-settings-bt
 export const popUpSettingLocalGame = document.querySelector('.local-pop-up__wrap') as HTMLElement;
 export const timeListSettingLocalGame = document.querySelector('.local-pop-up__time-list') as HTMLElement;
 export const timeItemsSettingLocalGame = document.querySelectorAll('.local-pop-up__time-item');
-
-
 
 
 

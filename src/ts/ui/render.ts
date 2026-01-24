@@ -1,7 +1,7 @@
 import type { Coordinates, ChessBoard, Pieces } from '../types/types';
 import { currentPlayer, isTouchScreen, timerState1, timerState2 } from '../data/state';
 import { createBoard } from './components'
-import {boardWrap, desctopWrapTimer1, desctopWrapTimer2, desktopTimer1, desktopTimer2, mobileTimer1, mobileTimer2, mobileWrapTimer1, mobileWrapTimer2, popUpSettingLocalGame, timeItemsSettingLocalGame, transformPawnsBlackList, transformPawnsTitle, transformPawnsWhiteList, transformPawnsWrap, victoryContent, victoryPopUp} from './elements'
+import {boardWrap, desctopWrapTimer1, desctopWrapTimer2, desktopTimer1, desktopTimer2, loader, mobileTimer1, mobileTimer2, mobileWrapTimer1, mobileWrapTimer2, popUpSettingLocalGame, timeItemsSettingLocalGame, transformPawnsBlackList, transformPawnsTitle, transformPawnsWhiteList, transformPawnsWrap, victoryContent, victoryPopUp} from './elements'
 import { conversionToMinute } from '../logic/timer';
 import { configEventsChoiseTransformPawns } from './events';
 
@@ -167,4 +167,13 @@ export function illuminationLocalGameTimeItem(val: number) {
             }
             
       }
+}
+// loader 
+export function removeLoader() {
+      setTimeout(()=>{
+            if (loader instanceof HTMLElement) {
+                  
+                  loader.style.display = 'none'
+            }
+      }, 500)
 }

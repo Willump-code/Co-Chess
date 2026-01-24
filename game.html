@@ -11,7 +11,37 @@
   </head>
   <body class="body">
     <div id="game-root"></div>
+    <!-- loaader -->
+    <div class="loader">
+      <div class="spinner"></div>
+    </div>
+    <style>
+      .loader{
+        position: fixed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        background-color: var(--back-color);
+        z-index: 100;
+      }
+      .spinner{
+        width: 48px;
+        height: 48px;
+        border: 4px solid #009688;
+        border-top-color: #006e63;
+        border-bottom-color: #006e63;;
+        border-radius: 50%;
+        animation: spin 2s linear infinite;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+    <!-- content -->
     <div class="wrap">
+
       <header class="header">
         <a href="index.html">
           <div class="header__wrap">
@@ -51,6 +81,7 @@
         </div>
       </main>
     </div>
+    <!-- pop-ups -->
     <div class="transform-pawns-pop-up__wrap">
       <div class="transform-pawns-pop-up">
         <h3 class="transform-pawns-pop-up__content">Выберите фигуру</h3>
